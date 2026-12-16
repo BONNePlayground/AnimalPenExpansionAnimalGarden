@@ -3,6 +3,7 @@ package lv.id.bonne.animalpen.expansion.animalgarden.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,6 +30,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
@@ -45,6 +47,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.storage.TagValueOutput;
 
 
 /**
@@ -211,8 +214,16 @@ public final class DebugPenCommand
             return ItemStack.EMPTY;
         }
 
-        CompoundTag animalTag = new CompoundTag();
-        mob.saveWithoutId(animalTag);
+        CompoundTag animalTag;
+
+        try (ProblemReporter.ScopedCollector reporter =
+                 new ProblemReporter.ScopedCollector(mob.problemPath(), LogUtils.getLogger()))
+        {
+            TagValueOutput output = TagValueOutput.createWithContext(reporter, mob.registryAccess());
+            mob.saveWithoutId(output);
+            animalTag = output.buildResult();
+        }
+
         animalTag.remove("UUID");
         animalTag.remove("Pos");
         mob.discard();

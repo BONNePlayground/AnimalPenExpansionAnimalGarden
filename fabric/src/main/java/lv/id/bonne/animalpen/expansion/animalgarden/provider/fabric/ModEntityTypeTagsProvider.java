@@ -10,12 +10,14 @@ package lv.id.bonne.animalpen.expansion.animalgarden.provider.fabric;
 import java.util.concurrent.CompletableFuture;
 
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals;
-import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Animal;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Container;
 import lv.id.bonne.animalpen.registries.AnimalPenTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.tags.TagAppender;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 
@@ -44,11 +46,11 @@ public class ModEntityTypeTagsProvider extends FabricTagProvider.EntityTypeTagPr
 
     private void addAnimals(TagKey<EntityType<?>> tag, Container container)
     {
-        FabricTagBuilder builder = this.getOrCreateTagBuilder(tag);
+        TagAppender<ResourceKey<EntityType<?>>, EntityType<?>> builder = this.builder(tag);
 
         AnimalGardenAnimals.ALL.stream().
             filter(animal -> animal.fits(container)).
-            map(Animal::id).
+            map(animal -> ResourceKey.create(Registries.ENTITY_TYPE, animal.id())).
             forEach(builder::addOptional);
     }
 }
