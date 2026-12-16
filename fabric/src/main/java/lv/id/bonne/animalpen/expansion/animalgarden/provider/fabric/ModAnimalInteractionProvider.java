@@ -21,6 +21,7 @@ import java.util.concurrent.CompletableFuture;
 import lv.id.bonne.animalpen.data.listener.AnimalInteractionEntry;
 import lv.id.bonne.animalpen.data.provider.AnimalInteractionProvider;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals;
+import lv.id.bonne.animalpen.expansion.animalgarden.AnimalPenExpansionAnimalGarden;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Animal;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Container;
 import lv.id.bonne.animalpen.interaction.cooldown.CooldownEntry;
@@ -536,7 +537,9 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
                 interactions)).
             getOrThrow(false, IllegalStateException::new);
 
-        Path file = this.pathProvider.json(animal.resource(animal.name() + "/" + interactionName));
+        // All files are in this mod's namespace: Animal Pen reads the entity from the file, not from its path.
+        Path file = this.pathProvider.json(new ResourceLocation(AnimalPenExpansionAnimalGarden.MOD_ID,
+            animal.name() + "/" + interactionName));
 
         return DataProvider.saveStable(cache, json, file);
     }
