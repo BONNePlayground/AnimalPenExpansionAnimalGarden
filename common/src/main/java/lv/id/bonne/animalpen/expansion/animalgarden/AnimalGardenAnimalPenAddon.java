@@ -9,6 +9,7 @@ package lv.id.bonne.animalpen.expansion.animalgarden;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -85,9 +86,7 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
         }
         else if (animal == AnimalGardenAnimals.NORTHERN_CARDINAL)
         {
-            // Same as the butterfly, with the speed the cardinal uses in the air. Its renderer copies the state
-            // into the animation values only in getRenderOffset, which Animal Pen does not call, so the
-            // animator copies them too.
+            // Same as the butterfly, with the speed the cardinal uses in the air.
             registrar.registerAviaryAnimation(type, mob -> updateMoveState(mob, "flyAnimationState", 0.4f));
         }
         else if (animal == AnimalGardenAnimals.COMMON_RAVEN)
@@ -132,7 +131,9 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
     /**
      * Advances a move state (Animal Garden flying state) towards the given speed, as the mob does every tick
      * while it flies, and sets the animation position and speed the model reads from it. Renderers that set
-     * them in render() overwrite them with the same values, smoothed by the partial tick.
+     * them while rendering (extractRenderState) overwrite them with the same values, smoothed by the partial tick;
+     * renderers that set them only in getRenderOffset (not called by Animal Pen) need them set here. The fields
+     * are animationPos and animationSpeed, or flyingAnimationPos and flyingAnimationSpeed in newer cardinals.
      */
     private static void updateMoveState(Mob mob, String fieldName, float targetSpeed)
     {
@@ -166,8 +167,8 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
                 float speed = Math.min(getFloat(type, state, "speed"), 1.0f);
                 float position = getFloat(type, state, "position") * getFloat(type, state, "positionScale");
 
-                setFloat(type, state, "animationSpeed", speed);
-                setFloat(type, state, "animationPos", position);
+                setFloat(type, state, speed, "animationSpeed", "flyingAnimationSpeed");
+                setFloat(type, state, position, "animationPos", "flyingAnimationPos");
             }
             catch (ReflectiveOperationException exception)
             {
@@ -193,9 +194,16 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
     }
 
 
-    private static void setFloat(Class<?> type, Object object, String fieldName, float value)
+    /**
+     * Sets the first of the given fields that exists. Missing fields are not reported.
+     */
+    private static void setFloat(Class<?> type, Object object, float value, String... fieldNames)
     {
-        findField(type, fieldName).ifPresent(field ->
+        Arrays.stream(fieldNames).
+            map(fieldName -> findField(type, fieldName, false)).
+            flatMap(Optional::stream).
+            findFirst().
+            ifPresent(field ->
         {
             try
             {
@@ -203,7 +211,7 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
             }
             catch (ReflectiveOperationException | IllegalArgumentException exception)
             {
-                LOGGER.warn("Could not set {} of {}.", fieldName, type.getName(), exception);
+                LOGGER.warn("Could not set {} of {}.", field.getName(), type.getName(), exception);
             }
         });
     }
@@ -243,9 +251,18 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
 
 
     /**
-     * Public field of the class, looked up once.
+     * Public field of the class, looked up once. A missing field is logged.
      */
     private static Optional<Field> findField(Class<?> type, String fieldName)
+    {
+        return findField(type, fieldName, true);
+    }
+
+
+    /**
+     * Public field of the class, looked up once.
+     */
+    private static Optional<Field> findField(Class<?> type, String fieldName, boolean required)
     {
         return FIELDS.computeIfAbsent(type.getName() + "#" + fieldName, key ->
         {
@@ -255,7 +272,11 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
             }
             catch (NoSuchFieldException exception)
             {
-                LOGGER.warn("No field {} in {}, its animation is disabled.", fieldName, type.getName());
+                if (required)
+                {
+                    LOGGER.warn("No field {} in {}, its animation is disabled.", fieldName, type.getName());
+                }
+
                 return Optional.empty();
             }
         });
@@ -270,7 +291,7 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
     /**
      * Moves the mob's limbs, like Animal Pen does for frogs and turtles.
      */
-    private static final MobDisplayAnimator MOVE_LIMBS = mob -> mob.walkAnimation.update(0.6f, 0.4f);
+    private static final MobDisplayAnimator MOVE_LIMBS = mob -> mob.walkAnimation.update(0.6f, 0.4f, 1.0f);
 
     /**
      * Lowers the owl from the aviary display height (8/16) to the aviary floor (4/16).

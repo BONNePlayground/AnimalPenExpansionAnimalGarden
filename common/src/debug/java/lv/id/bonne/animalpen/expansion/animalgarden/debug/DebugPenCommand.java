@@ -32,6 +32,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
@@ -198,7 +199,7 @@ public final class DebugPenCommand
      */
     private static ItemStack createStorage(ServerLevel world, Kind kind, EntityType<?> type, long amount)
     {
-        Entity entity = type.create(world);
+        Entity entity = type.create(world, EntitySpawnReason.COMMAND);
 
         if (!(entity instanceof Mob mob))
         {

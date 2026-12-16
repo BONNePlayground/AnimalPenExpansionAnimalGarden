@@ -364,7 +364,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             ingredient(CustomIngredient.of(Items.BUCKET)).
             lootEntry(LootEntry.of(ModLootTables.MILK_BUCKET)).
             consume(new ConsumerEntry.Replace()).
-            sound(SoundEvents.COW_MILK.getLocation()).
+            sound(SoundEvents.COW_MILK.location()).
             redstoneBit(2).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready", CustomIngredient.of(Items.MILK_BUCKET))).
@@ -386,7 +386,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             lootEntry(LootEntry.of(ModLootTables.VICUNA_WOOL, 320, true)).
             consume(new ConsumerEntry.Damage(1)).
             cooldown(new CooldownEntry.Static(1200)).
-            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            sound(SoundEvents.SHEEP_SHEAR.location()).
             redstoneBit(2).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready", wool)).
@@ -432,7 +432,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             lootEntry(LootEntry.of(foraging.lootTable(), 320, true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
             consume(new ConsumerEntry.Interact()).
-            sound(SoundEvents.ROOTED_DIRT_PLACE.getLocation()).
+            sound(SoundEvents.ROOTED_DIRT_PLACE.location()).
             redstoneBit(3).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready", loot)).
@@ -573,7 +573,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             throw new IllegalStateException("Unknown loot item " + id);
         }
 
-        return BuiltInRegistries.ITEM.get(location);
+        return BuiltInRegistries.ITEM.getValue(location);
     }
 
 
