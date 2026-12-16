@@ -307,7 +307,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
         this.attack(writer, animal, CustomIngredient.EMPTY);
 
         animal = AnimalGardenAnimals.MANATEE;
-        this.feeding(writer, animal, tag(animal, "manatee_food_items"));
+        this.feeding(writer, animal, tag(animal, "food_items"));
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 

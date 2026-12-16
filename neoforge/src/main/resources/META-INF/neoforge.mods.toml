@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[2,)"
+loaderVersion = "${neoforge_loader_version_range}"
 #issueTrackerURL = ""
 license = "GNU GPL 3.0"
 
@@ -16,22 +16,15 @@ Animal Pens Expansion for the Animal Garden mods.
 [[dependencies.animal_pen_expansion_animal_garden]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21,)"
+versionRange = "[26.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.animal_pen_expansion_animal_garden]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,)"
+versionRange = "${minecraft_version_range}"
 ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.animal_pen_expansion_animal_garden]]
-modId = "architectury"
-type = "required"
-versionRange = "[19.0.1,)"
-ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.animal_pen_expansion_animal_garden]]

@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
@@ -36,7 +36,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
  */
 public class ModLootTableProvider extends LootTableProvider
 {
-    public ModLootTableProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries)
+    public ModLootTableProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
         super(output,
             Set.of(),

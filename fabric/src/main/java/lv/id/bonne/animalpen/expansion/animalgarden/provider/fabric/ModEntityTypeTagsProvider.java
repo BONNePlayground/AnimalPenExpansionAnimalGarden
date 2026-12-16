@@ -12,8 +12,8 @@ import java.util.concurrent.CompletableFuture;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Container;
 import lv.id.bonne.animalpen.registries.AnimalPenTags;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
@@ -26,9 +26,9 @@ import net.minecraft.world.entity.EntityType;
  * Adds Animal Garden animals to the Animal Pen pickable tags. Entries are optional, so the tags load
  * when only some Animal Garden mods are installed.
  */
-public class ModEntityTypeTagsProvider extends FabricTagProvider.EntityTypeTagProvider
+public class ModEntityTypeTagsProvider extends FabricTagsProvider.EntityTypeTagsProvider
 {
-    public ModEntityTypeTagsProvider(FabricDataOutput output,
+    public ModEntityTypeTagsProvider(FabricPackOutput output,
         CompletableFuture<HolderLookup.Provider> completableFuture)
     {
         super(output, completableFuture);

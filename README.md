@@ -35,10 +35,10 @@ the others drop their items from code, so in a pen they give experience only.
 
 ## Development
 
-- Gradle 9.4 runs on JDK 21 (Loom 1.17 is needed because the Animal Garden Fabric jars were built with it).
-  The mod itself targets Java 21.
-- Animal Pen jars are not published to a Maven: copy `animal_pen-fabric-1.21.11-2.6.0.jar` and
-  `animal_pen-neoforge-1.21.11-2.6.0.jar` into `libs/`.
+- MultiLoader layout (Fabric Loom and NeoForge ModDevGradle, no Architectury). Gradle 9.7 runs on JDK 25 and
+  the mod targets Java 25.
+- Animal Pen jars are not published to a Maven: copy `animal_pen-fabric-26.1-2.6.0.jar` and
+  `animal_pen-neoforge-26.1-2.6.0.jar` into `libs/`.
 - Animal Garden mods are downloaded from the Modrinth Maven as runtime-only dependencies (`animal_garden.gradle`).
 - `./gradlew :fabric:runDatagen` regenerates `common/src/main/generated`. It fails if a loaded Animal Garden mod
   lacks an entity, sound or item the data refers to.

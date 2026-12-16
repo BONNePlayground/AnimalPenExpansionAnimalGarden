@@ -41,6 +41,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -253,8 +254,10 @@ public final class DebugPenCommand
         {
             for (AnimalInteraction interaction : interactions)
             {
-                for (ItemStack candidate : interaction.ingredient().getItems())
+                for (ItemStackTemplate template : interaction.ingredient().getItems())
                 {
+                    ItemStack candidate = template.create();
+
                     if (items.stream().noneMatch(stack -> ItemStack.isSameItemSameComponents(stack, candidate)))
                     {
                         ItemStack stack = candidate.copy();
@@ -347,7 +350,7 @@ public final class DebugPenCommand
     {
         return StreamSupport.stream(BuiltInRegistries.ENTITY_TYPE.spliterator(), false).
             filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().startsWith(AnimalGardenAnimals.MOD_PREFIX)).
-            filter(type -> type.is(kind.pickableTag)).
+            filter(type -> type.builtInRegistryHolder().is(kind.pickableTag)).
             sorted(Comparator.comparing(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).toString())).
             toList();
     }

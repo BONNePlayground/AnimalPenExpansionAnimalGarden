@@ -7,7 +7,7 @@
     {
       "id": "feeding",
       "items": [
-        "#animalgarden_manatee:manatee_food_items"
+        "#animalgarden_manatee:food_items"
       ],
       "conditions": [
         {
@@ -42,7 +42,7 @@
           "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
-            "#animalgarden_manatee:manatee_food_items"
+            "#animalgarden_manatee:food_items"
           ],
           "visibility": "ready"
         },
@@ -50,7 +50,7 @@
           "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
           "result_item": [
-            "#animalgarden_manatee:manatee_food_items"
+            "#animalgarden_manatee:food_items"
           ],
           "visibility": "cooldown",
           "parameters": [
@@ -74,10 +74,10 @@
         {
           "long_text": "display.animal_pen.requires_food",
           "main_item": [
-            "#animalgarden_manatee:manatee_food_items"
+            "#animalgarden_manatee:food_items"
           ],
           "result_item": [
-            "#animalgarden_manatee:manatee_food_items"
+            "#animalgarden_manatee:food_items"
           ],
           "visibility": "on_match",
           "parameters": [
@@ -100,10 +100,10 @@
         {
           "long_text": "display.animal_pen.reached_max",
           "main_item": [
-            "#animalgarden_manatee:manatee_food_items"
+            "#animalgarden_manatee:food_items"
           ],
           "result_item": [
-            "#animalgarden_manatee:manatee_food_items"
+            "#animalgarden_manatee:food_items"
           ],
           "visibility": "on_match"
         }

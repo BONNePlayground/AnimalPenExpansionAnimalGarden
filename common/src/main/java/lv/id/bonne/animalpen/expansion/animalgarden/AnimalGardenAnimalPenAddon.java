@@ -91,8 +91,9 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
         }
         else if (animal == AnimalGardenAnimals.COMMON_RAVEN)
         {
-            // The raven plays its walk animation unless flyingAnimation is set. The flying animation is driven
-            // by the vanilla walk animation.
+            // The raven plays its walk animation unless flyingAnimation is set (newer ravens fly whenever they
+            // are not on the ground, which the aviary already sets). The flying animation is driven by the
+            // vanilla walk animation.
             registrar.registerAviaryAnimation(type, mob ->
             {
                 setBoolean(mob, "flyingAnimation", true);
@@ -217,9 +218,12 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
     }
 
 
+    /**
+     * Sets the field if the mob has it. A missing field is not reported.
+     */
     private static void setBoolean(Mob mob, String fieldName, boolean value)
     {
-        findField(mob.getClass(), fieldName).ifPresent(field ->
+        findField(mob.getClass(), fieldName, false).ifPresent(field ->
         {
             try
             {
