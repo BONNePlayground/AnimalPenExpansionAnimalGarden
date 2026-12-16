@@ -15,7 +15,7 @@ import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Animal;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalPenExpansionAnimalGarden;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -34,7 +34,7 @@ public final class ModLootTables
     private static ResourceKey<LootTable> of(String path)
     {
         return ResourceKey.create(Registries.LOOT_TABLE,
-            ResourceLocation.fromNamespaceAndPath(AnimalPenExpansionAnimalGarden.MOD_ID, "animal_interactions/" + path));
+            Identifier.fromNamespaceAndPath(AnimalPenExpansionAnimalGarden.MOD_ID, "animal_interactions/" + path));
     }
 
 

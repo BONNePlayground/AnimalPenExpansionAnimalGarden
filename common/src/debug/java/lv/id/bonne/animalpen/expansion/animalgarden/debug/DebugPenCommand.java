@@ -29,6 +29,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.Clearable;
@@ -71,7 +73,7 @@ public final class DebugPenCommand
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal("animalgarden_debug").
-            requires(source -> source.hasPermission(2)).
+            requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER))).
             then(Commands.literal("build").executes(DebugPenCommand::build)).
             then(Commands.literal("clear").executes(DebugPenCommand::clear)));
     }

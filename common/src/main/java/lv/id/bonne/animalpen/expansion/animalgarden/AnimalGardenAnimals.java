@@ -11,7 +11,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 
 /**
@@ -57,18 +57,18 @@ public final class AnimalGardenAnimals
      */
     public record Animal(String modId, String name, Set<Container> containers)
     {
-        public ResourceLocation id()
+        public Identifier id()
         {
-            return ResourceLocation.fromNamespaceAndPath(this.modId, this.name);
+            return Identifier.fromNamespaceAndPath(this.modId, this.name);
         }
 
 
         /**
          * Id of a resource in the animal's mod namespace, f.e. a tag or a sound event.
          */
-        public ResourceLocation resource(String path)
+        public Identifier resource(String path)
         {
-            return ResourceLocation.fromNamespaceAndPath(this.modId, path);
+            return Identifier.fromNamespaceAndPath(this.modId, path);
         }
 
 

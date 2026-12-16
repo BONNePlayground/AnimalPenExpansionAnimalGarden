@@ -40,7 +40,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -402,7 +402,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
      */
     private void hogSneeze(InteractionWriter writer, Animal animal)
     {
-        ResourceLocation sound = animal.resource("entity." + animal.modId() + ".sneeze");
+        Identifier sound = animal.resource("entity." + animal.modId() + ".sneeze");
 
         if (isLoaded(animal) && !BuiltInRegistries.SOUND_EVENT.containsKey(sound))
         {
@@ -485,7 +485,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
      */
     private void ambient(InteractionWriter writer, Animal animal, String name, boolean check)
     {
-        ResourceLocation sound = animal.resource("entity." + animal.modId() + "." + name);
+        Identifier sound = animal.resource("entity." + animal.modId() + "." + name);
 
         if (check && isLoaded(animal) && !BuiltInRegistries.SOUND_EVENT.containsKey(sound))
         {
@@ -527,7 +527,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             getOrThrow();
 
         // All files are in this mod's namespace: Animal Pen reads the entity from the file, not from its path.
-        Path file = this.pathProvider.json(ResourceLocation.fromNamespaceAndPath(AnimalPenExpansionAnimalGarden.MOD_ID,
+        Path file = this.pathProvider.json(Identifier.fromNamespaceAndPath(AnimalPenExpansionAnimalGarden.MOD_ID,
             animal.name() + "/" + interactionName));
 
         return DataProvider.saveStable(cache, json, file);
@@ -566,7 +566,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
     private static Item item(String id)
     {
-        ResourceLocation location = ResourceLocation.parse(id);
+        Identifier location = Identifier.parse(id);
 
         if (!BuiltInRegistries.ITEM.containsKey(location))
         {
