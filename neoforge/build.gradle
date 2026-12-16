@@ -29,7 +29,9 @@ sourceSets {
 loom {
     mods {
         // Dev runs load the debug classes as part of this mod. Only `main` goes into the published jar.
-        animal_pen_expansion_animal_garden {
+        // The group is Loom's default `main` one: with a second group NeoForge 21.9+ loads the mod from `main`
+        // and leaves the debug classes out.
+        main {
             sourceSet sourceSets.main
             sourceSet sourceSets.debug
         }
