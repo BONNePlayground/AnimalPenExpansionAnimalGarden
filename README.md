@@ -1,53 +1,64 @@
-# Animal Pen Expansion - Animal Garden
+# Animal Pen Expansion - Animal Garden!
+This mod is a compatibility addon that allows mobs from the Animal Garden mods to work with the pens, aquariums and aviaries from Animal Pens, making animal management easier and more consistent.
 
-One expansion mod that adds the animals of the [Animal Garden collection](https://modrinth.com/collection/9zXawpqt)
-to [Animal Pens](https://modrinth.com/mod/animal-pen) 2.6.0+.
+## Features
 
-All Animal Garden mods are optional. The mod references no Animal Garden class: entity tags use optional
-entries and every interaction file lists its mod in `required_mods`, so only installed animals are added.
+Every animal shows what it drops when attacked and plays its own ambient sound (except the Bull Shark and Butterfly, which have none). Animals that can be fed breed in the container when given their food. The other interactions are listed next to each animal.
 
-## Animals and containers
+Only the Animal Garden mods that are installed are added, so any of them can be used on its own.
 
-| Container | Animals |
-|---|---|
-| Pen | Bison, Bongo, Capybara, Common Raccoon, Culpeo Fox, Fennec Fox, Hippopotamus, Lion, Meerkat, Mouse, Olive Baboon, Pink Fairy Armadillo, Platypus, Porcupine, Prairie Dog, Red Panda (both kinds), Red River Hog, Snow Leopard, Spectacled Bear, Spotted Hyena, Springhare, Sugar Glider, Vicuna, Western Gorilla, White Rhinoceros, Yellow Mongoose |
-| Pen and aquarium | Crocodile, Harp Seal, Sea Otter |
-| Aquarium | Alligator Gar, Bull Shark, Manatee, Narwhal |
-| Aviary | Butterfly, Common Raven, Northern Cardinal, Owl |
+Animal Cage (animal pen) can pick up:
+- Bison: can be fed with grass, short and tall dry grass, fern, wheat, apple, sweet berries or carrot. Can be milked with a bucket.
+- Bongo: can be fed with grass, short and tall dry grass, fern, wheat, clay, mud, dirt or charcoal. Can be milked with a bucket.
+- Capybara: can be fed with grass, short and tall dry grass, fern, seagrass, apple, melon slice, sweet berries, pumpkin, carrot, potato, baked potato, beetroot, wheat or sugar cane.
+- Common Raccoon: can be fed with apple, sweet berries, melon slice, carrot, raw chicken, raw cod or raw salmon. Gives one of the items it digs up when used with a bowl.
+- Crocodile: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
+- Culpeo Fox: can be fed with raw beef, porkchop, chicken, mutton, rabbit or sweet berries.
+- Fennec Fox: can be fed with raw beef, porkchop, chicken, mutton, rabbit or sweet berries.
+- Harp Seal: can be fed with cod, salmon (raw or cooked) or tropical fish.
+- Hippopotamus: can be fed with apple, melon, melon slice, wheat, carrot, sweet berries, beetroot, potato, baked potato, dried kelp, grass or tall grass.
+- Lion: can be fed with raw or cooked meat and fish, rotten flesh or tropical fish.
+- Meerkat: can be fed with spider eye, raw chicken or raw rabbit.
+- Mouse: can be fed with apple, carrot, potato, beetroot, sweet berries, melon slice or bread.
+- Olive Baboon: can be fed with apple, sweet berries, melon slice, carrot, raw chicken, raw cod or raw salmon.
+- Pink Fairy Armadillo: can be fed with spider eye or fermented spider eye.
+- Platypus: can be fed with spider eye or fermented spider eye.
+- Porcupine: can be fed with sweet berries.
+- Prairie Dog: can be fed with apple, carrot, potato, beetroot, sweet berries, melon slice or bread. Gives one of the items it digs up when used with a bowl.
+- Red Panda and Himalayan Red Panda: can be fed with bamboo.
+- Red River Hog: can be fed with apple, carrot, potato, beetroot, sweet berries, melon slice or bread. Gives one of the items it digs up when used with a bowl. Sneezes out a slime ball now and then.
+- Sea Otter: can be fed with cod, salmon (raw or cooked) or tropical fish.
+- Snow Leopard: can be fed with raw beef, porkchop, chicken, mutton or rabbit.
+- Spectacled Bear: can be fed with fern, large fern, apple, melon slice, sweet berries, pumpkin, carrot, potato, baked potato, beetroot, wheat, sugar cane or bamboo.
+- Spotted Hyena: can be fed with any meat.
+- Springhare: can be fed with apple, melon, melon slice, wheat, carrot, sweet berries, beetroot, potato, baked potato, dried kelp, grass or tall grass. Gives one of the items it digs up when used with a bowl.
+- Sugar Glider: can be fed with apple, sweet berries, glow berries or melon slice.
+- Vicuna: can be fed with grass, short and tall dry grass, fern or wheat. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
+- Western Gorilla: can be fed with bamboo, grass, tall grass, bush, jungle sapling, cocoa beans, melon slice, glistering melon slice or golden carrot.
+- White Rhinoceros: can be fed with wheat.
+- Yellow Mongoose: can be fed with spider eye, raw chicken or raw rabbit. Gives one of the items it digs up when used with a bowl.
 
-## Interactions
+Animal Container (aquarium) can pick up:
+- Alligator Gar: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
+- Bull Shark: can be fed with any meat.
+- Crocodile: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
+- Harp Seal: can be fed with cod, salmon (raw or cooked) or tropical fish.
+- Manatee: can be fed with seagrass or kelp.
+- Narwhal: can be fed with cod, salmon (raw or cooked) or tropical fish.
+- Sea Otter: can be fed with cod, salmon (raw or cooked) or tropical fish.
 
-Every animal can be fed (to breed), attacked and plays its ambient sound. Extra products:
+Bird Catcher (aviary) can pick up:
+- Butterfly: can be fed with apple, melon slice, sweet berries, sugar or honeycomb.
+- Common Raven: can be fed with wheat, melon, pumpkin or beetroot seeds.
+- Northern Cardinal: can be fed with carrot, apple, melon slice, sweet berries, or wheat, melon, pumpkin or beetroot seeds.
+- Owl: can be fed with raw beef, porkchop, chicken, mutton or rabbit.
 
-| Animal | Item | Result |
-|---|---|---|
-| Bison, Bongo | Bucket | Milk bucket |
-| Vicuna | Shears | Brown wool, 50% each orange, yellow and white wool |
-| Common Raccoon, Prairie Dog, Springhare, Yellow Mongoose | Bowl | One item of its `random_item` tag, the tag the mob digs items from |
-| Red River Hog | Bowl | One item of its `digger` tag, the tag the mob drops from after eating |
-| Red River Hog | None, drops by itself | 0 or 1 slime ball every 10 to 20 minutes, like the mob sneezes |
+## Sides:
 
-Bowl drops read the item tags of the installed Animal Garden mod, so they give only items the mob
-itself can drop.
+Server side adds all interactions.
+Client side is optional. It adds animations for mobs in aquarium and aviary.
 
-Attacking drops what the mob's loot table drops. Only Alligator Gar and White Rhinoceros ship loot tables;
-the others drop their items from code, so in a pen they give experience only.
+## 🛠️ Requirements:
 
-## Development
-
-- Gradle 9.4 runs on JDK 21 (Loom 1.17 is needed because the Animal Garden Fabric jars were built with it).
-  The mod itself targets Java 21.
-- Animal Pen jars are not published to a Maven: copy `animal_pen-fabric-1.21-2.6.0.jar` and
-  `animal_pen-neoforge-1.21-2.6.0.jar` into `libs/`.
-- Animal Garden mods are downloaded from the Modrinth Maven as runtime-only dependencies (`animal_garden.gradle`).
-- `./gradlew :fabric:runDatagen` regenerates `common/src/main/generated`. It fails if a loaded Animal Garden mod
-  lacks an entity, sound or item the data refers to.
-- `./gradlew build` builds both loaders and a datapack (`fabric/build/datapack`).
-
-### Debug command
-
-Dev runs (`runClient`, `runServer`) include the `debug` source set, which is never packaged. It adds:
-
-- `/animalgarden_debug build` places every installed Animal Garden animal in each container it fits, one row per
-  container kind, with a supply chest and a sign next to each.
-- `/animalgarden_debug clear` removes what the last build placed.
+📌 **[Animal Pen](https://modrinth.com/mod/animalpens)** (Required).  
+📖 **[Animal Garden](https://modrinth.com/collection/9zXawpqt)** (Required: at least one of its mods).  
