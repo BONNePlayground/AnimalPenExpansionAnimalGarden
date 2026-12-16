@@ -6,11 +6,10 @@
         {
           "type": "minecraft:tag",
           "expand": true,
-          "name": "animalgarden_commonraccoon:random_item"
+          "items": "#animalgarden_commonraccoon:random_item"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
-  ],
-  "random_sequence": "animal_pen_expansion_animal_garden:animal_interactions/forage/commonraccoon"
+  ]
 }

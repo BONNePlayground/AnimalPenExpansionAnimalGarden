@@ -48,6 +48,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -289,7 +290,8 @@ public final class DebugPenCommand
 
         if (world.getBlockEntity(pos) instanceof SignBlockEntity sign)
         {
-            sign.setText(sign.getFrontText().setMessage(0, firstLine).setMessage(1, secondLine), true);
+            sign.setText(sign.getText(SignTextSlot.FRONT).asMutable().setLine(0, firstLine).setLine(1, secondLine).asImmutable(),
+                SignTextSlot.FRONT);
             sign.setChanged();
             world.sendBlockUpdated(pos, sign.getBlockState(), sign.getBlockState(), Block.UPDATE_ALL);
         }
