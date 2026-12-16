@@ -7,18 +7,7 @@
     {
       "id": "feeding",
       "items": [
-        "minecraft:fern",
-        "minecraft:apple",
-        "minecraft:melon_slice",
-        "minecraft:sweet_berries",
-        "minecraft:pumpkin",
-        "minecraft:carrot",
-        "minecraft:potato",
-        "minecraft:baked_potato",
-        "minecraft:beetroot",
-        "minecraft:wheat",
-        "minecraft:sugar_cane",
-        "minecraft:seagrass"
+        "#animalgarden_capybara:tame_food_items"
       ],
       "conditions": [
         {
@@ -53,18 +42,7 @@
           "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
-            "minecraft:fern",
-            "minecraft:apple",
-            "minecraft:melon_slice",
-            "minecraft:sweet_berries",
-            "minecraft:pumpkin",
-            "minecraft:carrot",
-            "minecraft:potato",
-            "minecraft:baked_potato",
-            "minecraft:beetroot",
-            "minecraft:wheat",
-            "minecraft:sugar_cane",
-            "minecraft:seagrass"
+            "#animalgarden_capybara:tame_food_items"
           ],
           "visibility": "ready"
         },
@@ -72,18 +50,7 @@
           "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
           "result_item": [
-            "minecraft:fern",
-            "minecraft:apple",
-            "minecraft:melon_slice",
-            "minecraft:sweet_berries",
-            "minecraft:pumpkin",
-            "minecraft:carrot",
-            "minecraft:potato",
-            "minecraft:baked_potato",
-            "minecraft:beetroot",
-            "minecraft:wheat",
-            "minecraft:sugar_cane",
-            "minecraft:seagrass"
+            "#animalgarden_capybara:tame_food_items"
           ],
           "visibility": "cooldown",
           "parameters": [
@@ -107,32 +74,10 @@
         {
           "long_text": "display.animal_pen.requires_food",
           "main_item": [
-            "minecraft:fern",
-            "minecraft:apple",
-            "minecraft:melon_slice",
-            "minecraft:sweet_berries",
-            "minecraft:pumpkin",
-            "minecraft:carrot",
-            "minecraft:potato",
-            "minecraft:baked_potato",
-            "minecraft:beetroot",
-            "minecraft:wheat",
-            "minecraft:sugar_cane",
-            "minecraft:seagrass"
+            "#animalgarden_capybara:tame_food_items"
           ],
           "result_item": [
-            "minecraft:fern",
-            "minecraft:apple",
-            "minecraft:melon_slice",
-            "minecraft:sweet_berries",
-            "minecraft:pumpkin",
-            "minecraft:carrot",
-            "minecraft:potato",
-            "minecraft:baked_potato",
-            "minecraft:beetroot",
-            "minecraft:wheat",
-            "minecraft:sugar_cane",
-            "minecraft:seagrass"
+            "#animalgarden_capybara:tame_food_items"
           ],
           "visibility": "on_match",
           "parameters": [
@@ -155,32 +100,10 @@
         {
           "long_text": "display.animal_pen.reached_max",
           "main_item": [
-            "minecraft:fern",
-            "minecraft:apple",
-            "minecraft:melon_slice",
-            "minecraft:sweet_berries",
-            "minecraft:pumpkin",
-            "minecraft:carrot",
-            "minecraft:potato",
-            "minecraft:baked_potato",
-            "minecraft:beetroot",
-            "minecraft:wheat",
-            "minecraft:sugar_cane",
-            "minecraft:seagrass"
+            "#animalgarden_capybara:tame_food_items"
           ],
           "result_item": [
-            "minecraft:fern",
-            "minecraft:apple",
-            "minecraft:melon_slice",
-            "minecraft:sweet_berries",
-            "minecraft:pumpkin",
-            "minecraft:carrot",
-            "minecraft:potato",
-            "minecraft:baked_potato",
-            "minecraft:beetroot",
-            "minecraft:wheat",
-            "minecraft:sugar_cane",
-            "minecraft:seagrass"
+            "#animalgarden_capybara:tame_food_items"
           ],
           "visibility": "on_match"
         }

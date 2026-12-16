@@ -14,9 +14,11 @@ import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals.Animal;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalPenExpansionAnimalGarden;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 
 /**
@@ -29,9 +31,10 @@ public final class ModLootTables
     }
 
 
-    private static ResourceLocation of(String path)
+    private static ResourceKey<LootTable> of(String path)
     {
-        return new ResourceLocation(AnimalPenExpansionAnimalGarden.MOD_ID, "animal_interactions/" + path);
+        return ResourceKey.create(Registries.LOOT_TABLE,
+            ResourceLocation.fromNamespaceAndPath(AnimalPenExpansionAnimalGarden.MOD_ID, "animal_interactions/" + path));
     }
 
 
@@ -49,7 +52,7 @@ public final class ModLootTables
      */
     public record Foraging(Animal animal, TagKey<Item> items)
     {
-        public ResourceLocation lootTable()
+        public ResourceKey<LootTable> lootTable()
         {
             return of("forage/" + this.animal.name());
         }
@@ -59,14 +62,15 @@ public final class ModLootTables
     /**
      * Animal Pen milk bucket loot table, used by cows.
      */
-    public static final ResourceLocation MILK_BUCKET = AnimalPen.resourceOf("animal_interactions/bucket/milk_bucket");
+    public static final ResourceKey<LootTable> MILK_BUCKET =
+        ResourceKey.create(Registries.LOOT_TABLE, AnimalPen.resourceOf("animal_interactions/bucket/milk_bucket"));
 
-    public static final ResourceLocation VICUNA_WOOL = of("shear/vicuna_wool");
+    public static final ResourceKey<LootTable> VICUNA_WOOL = of("shear/vicuna_wool");
 
     /**
      * Red river hog sneeze: 0 or 1 slime ball.
      */
-    public static final ResourceLocation HOG_SLIME_BALL = of("sneeze/slime_ball");
+    public static final ResourceKey<LootTable> HOG_SLIME_BALL = of("sneeze/slime_ball");
 
     /**
      * Animals that dig or search for items in the world, each with the item tag its mod drops from. The hog

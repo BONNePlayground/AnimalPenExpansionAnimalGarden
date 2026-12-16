@@ -9,12 +9,14 @@ package lv.id.bonne.animalpen.expansion.animalgarden.provider.fabric;
 
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -34,18 +36,19 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
  */
 public class ModLootTableProvider extends LootTableProvider
 {
-    public ModLootTableProvider(FabricDataOutput output)
+    public ModLootTableProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
         super(output,
             Set.of(),
-            List.of(new LootTableProvider.SubProviderEntry(InteractionLootTables::new, LootContextParamSets.GIFT)));
+            List.of(new LootTableProvider.SubProviderEntry(provider -> new InteractionLootTables(), LootContextParamSets.GIFT)),
+            registries);
     }
 
 
     private static class InteractionLootTables implements LootTableSubProvider
     {
         @Override
-        public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
+        public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer)
         {
             // Vicuna shearing drops brown wool, and orange, yellow and white wool each with 50% chance.
             consumer.accept(ModLootTables.VICUNA_WOOL, LootTable.lootTable().

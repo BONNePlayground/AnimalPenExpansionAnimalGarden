@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "animalgarden_butterflies:butterfly",
+      "required": false
+    },
+    {
+      "id": "animalgarden_commonraven:commonraven",
+      "required": false
+    },
+    {
+      "id": "animalgarden_northerncardinal:northerncardinal",
+      "required": false
+    },
+    {
+      "id": "animalgarden_owl:owl",
+      "required": false
+    }
+  ]
+}

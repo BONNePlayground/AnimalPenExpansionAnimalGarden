@@ -6,17 +6,21 @@ import com.mojang.brigadier.context.CommandContext;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.StreamSupport;
 
 import lv.id.bonne.animalpen.blocks.entities.AbstractAnimalPenBlockEntity;
 import lv.id.bonne.animalpen.data.saveddata.IndividualPenStorage;
 import lv.id.bonne.animalpen.expansion.animalgarden.AnimalGardenAnimals;
 import lv.id.bonne.animalpen.interaction.model.AnimalInteraction;
+import lv.id.bonne.animalpen.items.component.StoredMob;
+import lv.id.bonne.animalpen.items.component.StoredMobData;
+import lv.id.bonne.animalpen.items.component.StoredMobVariantKey;
+import lv.id.bonne.animalpen.registries.AnimalPenDataComponentRegistry;
 import lv.id.bonne.animalpen.registries.AnimalPenBlockRegistry;
 import lv.id.bonne.animalpen.registries.AnimalPenInteractionRegistry;
 import lv.id.bonne.animalpen.registries.AnimalPenTags;
 import lv.id.bonne.animalpen.registries.AnimalPensItemRegistry;
-import lv.id.bonne.animalpen.util.AnimalPenCompoundTags;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -207,18 +211,14 @@ public final class DebugPenCommand
         }
 
         CompoundTag animalTag = new CompoundTag();
-        mob.save(animalTag);
+        mob.saveWithoutId(animalTag);
         animalTag.remove("UUID");
         animalTag.remove("Pos");
         mob.discard();
 
-        CompoundTag animalData = new CompoundTag();
-        animalData.putLong(AnimalPenCompoundTags.TAG_AMOUNT, amount);
-
         ItemStack storage = new ItemStack(kind.storageItem());
-        CompoundTag tag = storage.getOrCreateTag();
-        tag.put(AnimalPenCompoundTags.TAG_ANIMAL, animalTag);
-        tag.put(AnimalPenCompoundTags.TAG_ANIMAL_DATA, animalData);
+        storage.set(AnimalPenDataComponentRegistry.MOB_COMPONENT.get(), StoredMob.of(type, animalTag));
+        storage.set(AnimalPenDataComponentRegistry.MOB_DATA_COMPONENT.get(), StoredMobData.of(amount, Map.of(), Map.of()));
 
         return storage;
     }
@@ -241,7 +241,7 @@ public final class DebugPenCommand
             {
                 for (ItemStack candidate : interaction.ingredient().getItems())
                 {
-                    if (items.stream().noneMatch(stack -> ItemStack.isSameItemSameTags(stack, candidate)))
+                    if (items.stream().noneMatch(stack -> ItemStack.isSameItemSameComponents(stack, candidate)))
                     {
                         ItemStack stack = candidate.copy();
                         stack.setCount(stack.getMaxStackSize());
@@ -294,11 +294,12 @@ public final class DebugPenCommand
 
             if (blockEntity instanceof AbstractAnimalPenBlockEntity pen)
             {
-                CompoundTag tag = pen.getInventory().getItem(0).getTag();
+                StoredMobVariantKey variantKey = pen.getInventory().getItem(0).
+                    get(AnimalPenDataComponentRegistry.MOB_VARIANT_KEY.get());
 
-                if (tag != null && tag.hasUUID(AnimalPenCompoundTags.TAG_STORAGE_ID))
+                if (variantKey != null)
                 {
-                    IndividualPenStorage.delete(world, tag.getUUID(AnimalPenCompoundTags.TAG_STORAGE_ID));
+                    IndividualPenStorage.delete(world, variantKey);
                 }
 
                 pen.getInventory().clearContent();

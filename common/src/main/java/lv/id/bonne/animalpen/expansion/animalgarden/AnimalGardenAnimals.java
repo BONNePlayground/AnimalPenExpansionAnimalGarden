@@ -59,7 +59,7 @@ public final class AnimalGardenAnimals
     {
         public ResourceLocation id()
         {
-            return new ResourceLocation(this.modId, this.name);
+            return ResourceLocation.fromNamespaceAndPath(this.modId, this.name);
         }
 
 
@@ -68,7 +68,7 @@ public final class AnimalGardenAnimals
          */
         public ResourceLocation resource(String path)
         {
-            return new ResourceLocation(this.modId, path);
+            return ResourceLocation.fromNamespaceAndPath(this.modId, path);
         }
 
 

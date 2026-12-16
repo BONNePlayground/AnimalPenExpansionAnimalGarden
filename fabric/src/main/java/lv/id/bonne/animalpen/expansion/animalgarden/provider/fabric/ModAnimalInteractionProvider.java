@@ -42,6 +42,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -146,21 +147,8 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 
-        // The Fabric capybara food tag lists `minecraft:short_grass`, which does not exist in 1.20.1, so the tag
-        // does not load there. Its items are listed here instead (without grass).
         animal = AnimalGardenAnimals.CAPYBARA;
-        this.feeding(writer, animal, CustomIngredient.of(Items.FERN,
-            Items.APPLE,
-            Items.MELON_SLICE,
-            Items.SWEET_BERRIES,
-            Items.PUMPKIN,
-            Items.CARROT,
-            Items.POTATO,
-            Items.BAKED_POTATO,
-            Items.BEETROOT,
-            Items.WHEAT,
-            Items.SUGAR_CANE,
-            Items.SEAGRASS));
+        this.feeding(writer, animal, tag(animal, "tame_food_items"));
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 
@@ -250,8 +238,9 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 
+        // The hyena eats any meat (vanilla meat tag).
         animal = AnimalGardenAnimals.SPOTTED_HYENA;
-        this.feeding(writer, animal, tag(animal, "hyena_food_items"));
+        this.feeding(writer, animal, CustomIngredient.of(ItemTags.MEAT));
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 
@@ -312,9 +301,9 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             drops("animalgarden_alligatorgar:alligatorgar_scale", "minecraft:bone_meal", "minecraft:bone"));
         this.ambient(writer, animal, "idle");
 
-        // Bull sharks make no sound.
+        // Bull sharks make no sound. They eat any meat (vanilla meat tag).
         animal = AnimalGardenAnimals.BULL_SHARK;
-        this.feeding(writer, animal, tag(animal, "shark_food_items"));
+        this.feeding(writer, animal, CustomIngredient.of(ItemTags.MEAT));
         this.attack(writer, animal, CustomIngredient.EMPTY);
 
         animal = AnimalGardenAnimals.MANATEE;
@@ -393,7 +382,6 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
         writer.write(animal, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
             ingredient(CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),
-                CustomIngredient.of(AnimalPenTags.FORGE_SHEARS),
                 CustomIngredient.of(AnimalPenTags.COMMON_SHEARS))).
             lootEntry(LootEntry.of(ModLootTables.VICUNA_WOOL, 320, true)).
             consume(new ConsumerEntry.Damage(1)).
@@ -536,10 +524,10 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
                 Optional.of(ResourceKey.create(Registries.ENTITY_TYPE, animal.id())),
                 List.of(animal.modId()),
                 interactions)).
-            getOrThrow(false, IllegalStateException::new);
+            getOrThrow();
 
         // All files are in this mod's namespace: Animal Pen reads the entity from the file, not from its path.
-        Path file = this.pathProvider.json(new ResourceLocation(AnimalPenExpansionAnimalGarden.MOD_ID,
+        Path file = this.pathProvider.json(ResourceLocation.fromNamespaceAndPath(AnimalPenExpansionAnimalGarden.MOD_ID,
             animal.name() + "/" + interactionName));
 
         return DataProvider.saveStable(cache, json, file);
@@ -578,7 +566,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
     private static Item item(String id)
     {
-        ResourceLocation location = new ResourceLocation(id);
+        ResourceLocation location = ResourceLocation.parse(id);
 
         if (!BuiltInRegistries.ITEM.containsKey(location))
         {
