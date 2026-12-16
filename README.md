@@ -5,7 +5,7 @@ This mod is a compatibility addon that allows mobs from the Animal Garden mods t
 
 Every animal shows what it drops when attacked and plays its own ambient sound (except the Bull Shark and Butterfly, which have none). Animals that can be fed breed in the container when given their food. The other interactions are listed next to each animal.
 
-Only the Animal Garden mods that are installed are added, so any of them can be used on its own.
+Only the Animal Garden mods that are installed are added, so any of them can be used on its own. There is no Porcupine for 1.21.5, and Alligator Gar, Bull Shark, Common Raven, Fennec Fox, Manatee, Meerkat, Mouse, Owl, Red Panda, Sea Otter, Spotted Hyena, Sugar Glider, Western Gorilla and White Rhinoceros have no NeoForge build for it, so they work only on Fabric.
 
 Animal Cage (animal pen) can pick up:
 - Bison: can be fed with grass, short and tall dry grass, fern, wheat, apple, sweet berries or carrot. Can be milked with a bucket.
@@ -33,7 +33,7 @@ Animal Cage (animal pen) can pick up:
 - Spotted Hyena: can be fed with any meat.
 - Springhare: can be fed with apple, melon, melon slice, wheat, carrot, sweet berries, beetroot, potato, baked potato, dried kelp, grass or tall grass. Gives one of the items it digs up when used with a bowl.
 - Sugar Glider: can be fed with apple, sweet berries, glow berries or melon slice.
-- Vicuna: can be fed with grass, short and tall dry grass, fern or wheat. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
+- Vicuna: can be fed with grass, tall grass, fern or wheat. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
 - Western Gorilla: can be fed with bamboo, grass, tall grass, bush, jungle sapling, cocoa beans, melon slice, glistering melon slice or golden carrot.
 - White Rhinoceros: can be fed with wheat.
 - Yellow Mongoose: can be fed with spider eye, raw chicken or raw rabbit. Gives one of the items it digs up when used with a bowl.
