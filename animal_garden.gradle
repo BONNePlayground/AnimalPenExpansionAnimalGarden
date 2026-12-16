@@ -55,7 +55,11 @@ ext.aquariusLibs = [slug: "aquarius-libs", fabric: "1.2.0-fabric-1.20.1-0.92.6",
  * Modrinth Maven coordinates of every Animal Garden mod (and Aquarius Libs) that exists for the given loader.
  */
 ext.animalGardenDependencies = { String loader ->
-    (animalGardenMods + [aquariusLibs]).
+    // -PanimalGardenOnly=owl,crocodile limits runs to these mods (slugs without "animal-garden-"), to test
+    // the expansion with some Animal Garden mods missing. Data generation needs all of them.
+    def only = project.findProperty("animalGardenOnly")?.toString()?.split(",")?.collect { "animal-garden-" + it.trim() }
+
+    (animalGardenMods.findAll { only == null || only.contains(it.slug) } + [aquariusLibs]).
         findAll { it[loader] != null }.
         collect { "maven.modrinth:${it.slug}:${it[loader]}" }
 }
