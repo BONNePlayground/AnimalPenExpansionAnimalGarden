@@ -46,7 +46,7 @@ public class ModEntityTypeTagsProvider extends FabricTagsProvider.EntityTypeTags
 
     private void addAnimals(TagKey<EntityType<?>> tag, Container container)
     {
-        TagAppender<ResourceKey<EntityType<?>>, EntityType<?>> builder = this.builder(tag);
+        TagAppender<EntityType<?>> builder = this.builder(tag);
 
         AnimalGardenAnimals.ALL.stream().
             filter(animal -> animal.fits(container)).

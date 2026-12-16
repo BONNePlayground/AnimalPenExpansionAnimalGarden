@@ -16,7 +16,7 @@ Animal Pens Expansion for the Animal Garden mods.
 [[dependencies.animal_pen_expansion_animal_garden]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[26.2,)"
 ordering = "NONE"
 side = "BOTH"
 

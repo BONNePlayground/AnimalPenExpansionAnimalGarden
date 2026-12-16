@@ -378,7 +378,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
      */
     private void vicunaShearing(InteractionWriter writer, Animal animal)
     {
-        CustomIngredient wool = CustomIngredient.of(Items.BROWN_WOOL, Items.ORANGE_WOOL, Items.YELLOW_WOOL, Items.WHITE_WOOL);
+        CustomIngredient wool = CustomIngredient.of(Items.WOOL.brown(), Items.WOOL.orange(), Items.WOOL.yellow(), Items.WOOL.white());
 
         writer.write(animal, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
             ingredient(CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),

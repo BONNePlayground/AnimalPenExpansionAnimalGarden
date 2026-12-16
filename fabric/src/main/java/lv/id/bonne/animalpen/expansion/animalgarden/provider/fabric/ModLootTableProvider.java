@@ -54,10 +54,10 @@ public class ModLootTableProvider extends LootTableProvider
             consumer.accept(ModLootTables.VICUNA_WOOL, LootTable.lootTable().
                 withPool(LootPool.lootPool().
                     setRolls(ConstantValue.exactly(1)).
-                    add(LootItem.lootTableItem(Items.BROWN_WOOL))).
-                withPool(chance(Items.ORANGE_WOOL)).
-                withPool(chance(Items.YELLOW_WOOL)).
-                withPool(chance(Items.WHITE_WOOL)));
+                    add(LootItem.lootTableItem(Items.WOOL.brown()))).
+                withPool(chance(Items.WOOL.orange())).
+                withPool(chance(Items.WOOL.yellow())).
+                withPool(chance(Items.WOOL.white())));
 
             // Red river hog sneeze: 0 or 1 slime ball.
             consumer.accept(ModLootTables.HOG_SLIME_BALL, LootTable.lootTable().
