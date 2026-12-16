@@ -5,7 +5,7 @@ This mod is a compatibility addon that allows mobs from the Animal Garden mods t
 
 Every animal shows what it drops when attacked and plays its own ambient sound (except the Bull Shark and Butterfly, which have none). Animals that can be fed breed in the container when given their food. The other interactions are listed next to each animal.
 
-Only the Animal Garden mods that are installed are added, so any of them can be used on its own.
+Only the Animal Garden mods that are installed are added, so any of them can be used on its own. Bongo has no Fabric build for 1.21.6-1.21.8, so it works only on NeoForge. Meerkat and Owl have no NeoForge build for it, so they work only on Fabric.
 
 Animal Cage (animal pen) can pick up:
 - Bison: can be fed with grass, short and tall dry grass, fern, wheat, apple, sweet berries or carrot. Can be milked with a bucket.
