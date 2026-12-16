@@ -8,50 +8,50 @@ Every animal shows what it drops when attacked and plays its own ambient sound (
 Only the Animal Garden mods that are installed are added, so any of them can be used on its own.
 
 Animal Cage (animal pen) can pick up:
-- Bison: can be fed with grass, tall grass, fern, wheat, apple, sweet berries or carrot. Can be milked with a bucket.
-- Bongo: can be fed with grass, tall grass, fern, wheat, clay, mud, dirt or charcoal. Can be milked with a bucket.
-- Capybara: can be fed with grass, fern, seagrass, apple, melon slice, sweet berries, pumpkin, carrot, potato, baked potato, beetroot, wheat or sugar cane.
-- Common Raccoon: can be fed with apple, sweet berries, melon slice, carrot, raw chicken, raw cod or raw salmon. Gives one of the items it digs up when used with a bowl.
-- Crocodile: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
-- Culpeo Fox: can be fed with raw beef, porkchop, chicken, mutton, rabbit or sweet berries.
-- Fennec Fox: can be fed with raw beef, porkchop, chicken, mutton, rabbit or sweet berries.
-- Harp Seal: can be fed with cod, salmon (raw or cooked) or tropical fish.
-- Hippopotamus: can be fed with apple, melon, melon slice, wheat, carrot, sweet berries, beetroot, potato, baked potato, dried kelp, grass or tall grass.
-- Lion: can be fed with raw or cooked meat and fish, rotten flesh or tropical fish.
-- Meerkat: can be fed with spider eye, raw chicken or raw rabbit.
-- Mouse: can be fed with apple, carrot, potato, beetroot, sweet berries, melon slice or bread.
-- Olive Baboon: can be fed with apple, sweet berries, melon slice, carrot, raw chicken, raw cod or raw salmon.
-- Pink Fairy Armadillo: can be fed with spider eye or fermented spider eye.
-- Platypus: can be fed with spider eye or fermented spider eye.
-- Porcupine: can be fed with sweet berries.
-- Prairie Dog: can be fed with apple, carrot, potato, beetroot, sweet berries, melon slice or bread. Gives one of the items it digs up when used with a bowl.
-- Red Panda and Himalayan Red Panda: can be fed with bamboo.
-- Red River Hog: can be fed with apple, carrot, potato, beetroot, sweet berries, melon slice or bread. Gives one of the items it digs up when used with a bowl. Sneezes out a slime ball now and then.
-- Sea Otter: can be fed with cod, salmon (raw or cooked) or tropical fish.
-- Snow Leopard: can be fed with raw beef, porkchop, chicken, mutton or rabbit.
-- Spectacled Bear: can be fed with fern, large fern, apple, melon slice, sweet berries, pumpkin, carrot, potato, baked potato, beetroot, wheat, sugar cane or bamboo.
-- Spotted Hyena: can be fed with any meat.
-- Springhare: can be fed with apple, melon, melon slice, wheat, carrot, sweet berries, beetroot, potato, baked potato, dried kelp, grass or tall grass. Gives one of the items it digs up when used with a bowl.
-- Sugar Glider: can be fed with apple, sweet berries, glow berries or melon slice.
-- Vicuna: can be fed with grass, tall grass, fern or wheat. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
-- Western Gorilla: can be fed with bamboo, grass, tall grass, jungle sapling, cocoa beans, melon slice, glistering melon slice or golden carrot.
-- White Rhinoceros: can be fed with wheat.
-- Yellow Mongoose: can be fed with spider eye, raw chicken or raw rabbit. Gives one of the items it digs up when used with a bowl.
+- Bison: can be fed. Can be milked with a bucket.
+- Bongo: can be fed. Can be milked with a bucket.
+- Capybara: can be fed.
+- Common Raccoon: can be fed. Gives one of the items it digs up when used with a bowl.
+- Crocodile: can be fed.
+- Culpeo Fox: can be fed.
+- Fennec Fox: can be fed.
+- Harp Seal: can be fed.
+- Hippopotamus: can be fed.
+- Lion: can be fed.
+- Meerkat: can be fed.
+- Mouse: can be fed.
+- Olive Baboon: can be fed.
+- Pink Fairy Armadillo: can be fed.
+- Platypus: can be fed.
+- Porcupine: can be fed.
+- Prairie Dog: can be fed. Gives one of the items it digs up when used with a bowl.
+- Red Panda and Himalayan Red Panda: can be fed.
+- Red River Hog: can be fed. Gives one of the items it digs up when used with a bowl. Sneezes out a slime ball now and then.
+- Sea Otter: can be fed.
+- Snow Leopard: can be fed.
+- Spectacled Bear: can be fed.
+- Spotted Hyena: can be fed.
+- Springhare: can be fed. Gives one of the items it digs up when used with a bowl.
+- Sugar Glider: can be fed.
+- Vicuna: can be fed. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
+- Western Gorilla: can be fed.
+- White Rhinoceros: can be fed.
+- Yellow Mongoose: can be fed. Gives one of the items it digs up when used with a bowl.
 
 Animal Container (aquarium) can pick up:
-- Alligator Gar: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
-- Bull Shark: can be fed with any meat.
-- Crocodile: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
-- Harp Seal: can be fed with cod, salmon (raw or cooked) or tropical fish.
-- Manatee: can be fed with seagrass or kelp.
-- Narwhal: can be fed with cod, salmon (raw or cooked) or tropical fish.
-- Sea Otter: can be fed with cod, salmon (raw or cooked) or tropical fish.
+- Alligator Gar: can be fed.
+- Bull Shark: can be fed.
+- Crocodile: can be fed.
+- Harp Seal: can be fed.
+- Manatee: can be fed.
+- Narwhal: can be fed.
+- Sea Otter: can be fed.
 
 Bird Catcher (aviary) can pick up:
-- Butterfly: can be fed with apple, melon slice, sweet berries, sugar or honeycomb.
-- Common Raven: can be fed with wheat, melon, pumpkin or beetroot seeds.
-- Northern Cardinal: can be fed with carrot, apple, melon slice, sweet berries, or wheat, melon, pumpkin or beetroot seeds.
-- Owl: can be fed with raw beef, porkchop, chicken, mutton or rabbit.
+- Butterfly: can be fed.
+- Common Raven: can be fed.
+- Northern Cardinal: can be fed.
+- Owl: can be fed.
 
 ## Sides:
 
