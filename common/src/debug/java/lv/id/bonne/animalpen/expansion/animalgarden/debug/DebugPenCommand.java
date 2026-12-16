@@ -305,9 +305,9 @@ public final class DebugPenCommand
 
                 pen.getInventory().clearContent();
             }
-            else
+            else if (blockEntity instanceof Clearable clearable)
             {
-                Clearable.tryClear(blockEntity);
+                clearable.clearContent();
             }
 
             if (!world.getBlockState(pos).isAir())
