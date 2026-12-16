@@ -409,7 +409,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
     /**
      * The red river hog sneezes out a slime ball (every 10 to 20 minutes in its mod). Without an interaction item
-     * Animal Pen runs it by itself when the cooldown ends: 0 or 1 slime ball every 20 minutes, dropped below the
+     * Animal Pen runs it by itself when the cooldown ends: 0 or 1 slime ball every 10 to 20 minutes, dropped below the
      * pen or into a container under it.
      */
     private void hogSneeze(InteractionWriter writer, Animal animal)
@@ -423,7 +423,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
         writer.write(animal, "sneeze", List.of(AnimalInteractionBuilder.create("sneeze").
             lootEntry(LootEntry.of(ModLootTables.HOG_SLIME_BALL, 80, true)).
-            cooldown(new CooldownEntry.Static(24000)).
+            cooldown(new CooldownEntry.Randomized(12000, 24000)).
             sound(sound).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.cooldown("display.animal_pen.cooldown", CustomIngredient.of(Items.SLIME_BALL))).

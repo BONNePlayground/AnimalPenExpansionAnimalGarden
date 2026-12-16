@@ -12,8 +12,9 @@
         "per_entity": true
       },
       "cooldown": {
-        "type": "static",
-        "base": 24000
+        "type": "random",
+        "min": 12000,
+        "max": 24000
       },
       "text_lines": [
         {
