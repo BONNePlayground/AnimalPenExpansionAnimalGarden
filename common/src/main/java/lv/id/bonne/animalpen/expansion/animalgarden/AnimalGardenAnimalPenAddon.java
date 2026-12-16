@@ -85,7 +85,9 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
         }
         else if (animal == AnimalGardenAnimals.NORTHERN_CARDINAL)
         {
-            // Same as the butterfly, with the speed the cardinal uses in the air.
+            // Same as the butterfly, with the speed the cardinal uses in the air. Its renderer copies the state
+            // into the animation values only in getRenderOffset, which Animal Pen does not call, so the
+            // animator copies them too.
             registrar.registerAviaryAnimation(type, mob -> updateMoveState(mob, "flyAnimationState", 0.4f));
         }
         else if (animal == AnimalGardenAnimals.COMMON_RAVEN)
@@ -129,7 +131,8 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
 
     /**
      * Advances a move state (Animal Garden flying state) towards the given speed, as the mob does every tick
-     * while it flies. Its renderer turns the state into the animation position and speed.
+     * while it flies, and sets the animation position and speed the model reads from it. Renderers that set
+     * them in render() overwrite them with the same values, smoothed by the partial tick.
      */
     private static void updateMoveState(Mob mob, String fieldName, float targetSpeed)
     {
@@ -158,10 +161,49 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
             try
             {
                 method.invoke(state, targetSpeed, 0.4f, mob.isBaby() ? 3.0f : 1.0f);
+
+                Class<?> type = state.getClass();
+                float speed = Math.min(getFloat(type, state, "speed"), 1.0f);
+                float position = getFloat(type, state, "position") * getFloat(type, state, "positionScale");
+
+                setFloat(type, state, "animationSpeed", speed);
+                setFloat(type, state, "animationPos", position);
             }
             catch (ReflectiveOperationException exception)
             {
                 LOGGER.warn("Could not update {} of {}.", fieldName, mob.getType(), exception);
+            }
+        });
+    }
+
+
+    private static float getFloat(Class<?> type, Object object, String fieldName)
+    {
+        return findField(type, fieldName).map(field ->
+        {
+            try
+            {
+                return field.getFloat(object);
+            }
+            catch (ReflectiveOperationException | IllegalArgumentException exception)
+            {
+                return 0.0f;
+            }
+        }).orElse(0.0f);
+    }
+
+
+    private static void setFloat(Class<?> type, Object object, String fieldName, float value)
+    {
+        findField(type, fieldName).ifPresent(field ->
+        {
+            try
+            {
+                field.setFloat(object, value);
+            }
+            catch (ReflectiveOperationException | IllegalArgumentException exception)
+            {
+                LOGGER.warn("Could not set {} of {}.", fieldName, type.getName(), exception);
             }
         });
     }
@@ -201,7 +243,7 @@ public class AnimalGardenAnimalPenAddon implements AnimalPenAddon
 
 
     /**
-     * Public field of the mob class, looked up once.
+     * Public field of the class, looked up once.
      */
     private static Optional<Field> findField(Class<?> type, String fieldName)
     {
