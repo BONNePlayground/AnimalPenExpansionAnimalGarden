@@ -8,9 +8,9 @@ Every animal shows what it drops when attacked and plays its own ambient sound (
 Only the Animal Garden mods that are installed are added, so any of them can be used on its own.
 
 Animal Cage (animal pen) can pick up:
-- Bison: can be fed with grass, short and tall dry grass, fern, wheat, apple, sweet berries or carrot. Can be milked with a bucket.
-- Bongo: can be fed with grass, short and tall dry grass, fern, wheat, clay, mud, dirt or charcoal. Can be milked with a bucket.
-- Capybara: can be fed with grass, short and tall dry grass, fern, seagrass, apple, melon slice, sweet berries, pumpkin, carrot, potato, baked potato, beetroot, wheat or sugar cane.
+- Bison: can be fed with grass, tall grass, fern, wheat, apple, sweet berries or carrot. Can be milked with a bucket.
+- Bongo: can be fed with grass, tall grass, fern, wheat, clay, mud, dirt or charcoal. Can be milked with a bucket.
+- Capybara: can be fed with grass, fern, seagrass, apple, melon slice, sweet berries, pumpkin, carrot, potato, baked potato, beetroot, wheat or sugar cane.
 - Common Raccoon: can be fed with apple, sweet berries, melon slice, carrot, raw chicken, raw cod or raw salmon. Gives one of the items it digs up when used with a bowl.
 - Crocodile: can be fed with raw or cooked meat and fish, rotten flesh, tropical fish or pufferfish.
 - Culpeo Fox: can be fed with raw beef, porkchop, chicken, mutton, rabbit or sweet berries.
@@ -33,8 +33,8 @@ Animal Cage (animal pen) can pick up:
 - Spotted Hyena: can be fed with any meat.
 - Springhare: can be fed with apple, melon, melon slice, wheat, carrot, sweet berries, beetroot, potato, baked potato, dried kelp, grass or tall grass. Gives one of the items it digs up when used with a bowl.
 - Sugar Glider: can be fed with apple, sweet berries, glow berries or melon slice.
-- Vicuna: can be fed with grass, short and tall dry grass, fern or wheat. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
-- Western Gorilla: can be fed with bamboo, grass, tall grass, bush, jungle sapling, cocoa beans, melon slice, glistering melon slice or golden carrot.
+- Vicuna: can be fed with grass, tall grass, fern or wheat. Can be sheared for brown wool, sometimes with orange, yellow or white wool.
+- Western Gorilla: can be fed with bamboo, grass, tall grass, jungle sapling, cocoa beans, melon slice, glistering melon slice or golden carrot.
 - White Rhinoceros: can be fed with wheat.
 - Yellow Mongoose: can be fed with spider eye, raw chicken or raw rabbit. Gives one of the items it digs up when used with a bowl.
 
