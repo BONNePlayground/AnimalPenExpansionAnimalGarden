@@ -63,25 +63,17 @@ public final class ModLootTables
 
     public static final ResourceLocation VICUNA_WOOL = of("shear/vicuna_wool");
 
-    public static final ResourceLocation MANATEE_CLEANING = of("clean/manatee");
-
     /**
-     * Items that clean a manatee (brush and sponge).
+     * Red river hog sneeze: 0 or 1 slime ball.
      */
-    public static final TagKey<Item> MANATEE_CLEANING_ITEMS = itemTag(AnimalGardenAnimals.MANATEE, "cleaning_items");
-
-    public static final TagKey<Item> MANATEE_COMMON_DROPS = itemTag(AnimalGardenAnimals.MANATEE, "common_item_drops");
-
-    public static final TagKey<Item> MANATEE_UNCOMMON_DROPS = itemTag(AnimalGardenAnimals.MANATEE, "uncommon_item_drops");
-
-    public static final TagKey<Item> MANATEE_RARE_DROPS = itemTag(AnimalGardenAnimals.MANATEE, "rare_item_drops");
+    public static final ResourceLocation HOG_SLIME_BALL = of("sneeze/slime_ball");
 
     /**
-     * Animals that dig or search for items in the world.
+     * Animals that dig or search for items in the world, each with the item tag its mod drops from. The hog
+     * drops from its digger tag after eating.
      */
     public static final List<Foraging> FORAGING = List.of(
         new Foraging(AnimalGardenAnimals.COMMON_RACCOON, itemTag(AnimalGardenAnimals.COMMON_RACCOON, "random_item")),
-        new Foraging(AnimalGardenAnimals.CULPEO_FOX, itemTag(AnimalGardenAnimals.CULPEO_FOX, "random_item")),
         new Foraging(AnimalGardenAnimals.PRAIRIE_DOG, itemTag(AnimalGardenAnimals.PRAIRIE_DOG, "random_item")),
         new Foraging(AnimalGardenAnimals.RED_RIVER_HOG, itemTag(AnimalGardenAnimals.RED_RIVER_HOG, "digger")),
         new Foraging(AnimalGardenAnimals.SPRINGHARE, itemTag(AnimalGardenAnimals.SPRINGHARE, "random_item")),

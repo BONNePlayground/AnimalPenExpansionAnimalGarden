@@ -44,7 +44,7 @@
           ]
         }
       ],
-      "sound": "minecraft:entity.sniffer.digging",
+      "sound": "minecraft:block.rooted_dirt.place",
       "redstone_signal": 3,
       "ordering": 20
     }

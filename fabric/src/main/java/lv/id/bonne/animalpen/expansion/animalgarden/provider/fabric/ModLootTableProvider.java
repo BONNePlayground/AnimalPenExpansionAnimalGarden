@@ -21,9 +21,11 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.TagEntry;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 
 /**
@@ -54,13 +56,12 @@ public class ModLootTableProvider extends LootTableProvider
                 withPool(chance(Items.YELLOW_WOOL)).
                 withPool(chance(Items.WHITE_WOOL)));
 
-            // Manatee cleaning drops one item from its item drop tags, common ones most often.
-            consumer.accept(ModLootTables.MANATEE_CLEANING, LootTable.lootTable().
+            // Red river hog sneeze: 0 or 1 slime ball.
+            consumer.accept(ModLootTables.HOG_SLIME_BALL, LootTable.lootTable().
                 withPool(LootPool.lootPool().
                     setRolls(ConstantValue.exactly(1)).
-                    add(TagEntry.expandTag(ModLootTables.MANATEE_COMMON_DROPS).setWeight(70)).
-                    add(TagEntry.expandTag(ModLootTables.MANATEE_UNCOMMON_DROPS).setWeight(25)).
-                    add(TagEntry.expandTag(ModLootTables.MANATEE_RARE_DROPS).setWeight(5))));
+                    add(LootItem.lootTableItem(Items.SLIME_BALL).
+                        apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 1))))));
 
             // Foraging animals drop one item from the tag they search items from.
             ModLootTables.FORAGING.forEach(foraging ->

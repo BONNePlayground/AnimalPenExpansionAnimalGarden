@@ -236,6 +236,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
         animal = AnimalGardenAnimals.RED_RIVER_HOG;
         this.feeding(writer, animal, plants);
+        this.hogSneeze(writer, animal);
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 
@@ -318,7 +319,6 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
         animal = AnimalGardenAnimals.MANATEE;
         this.feeding(writer, animal, tag(animal, "manatee_food_items"));
-        this.manateeCleaning(writer, animal);
         this.attack(writer, animal, CustomIngredient.EMPTY);
         this.ambient(writer, animal, "idle");
 
@@ -408,31 +408,32 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
 
 
     /**
-     * Cleaning the algae from a manatee with a brush or a sponge drops one of the manatee item drops.
+     * The red river hog sneezes out a slime ball (every 10 to 20 minutes in its mod). Without an interaction item
+     * Animal Pen runs it by itself when the cooldown ends: 0 or 1 slime ball every 20 minutes, dropped below the
+     * pen or into a container under it.
      */
-    private void manateeCleaning(InteractionWriter writer, Animal animal)
+    private void hogSneeze(InteractionWriter writer, Animal animal)
     {
-        CustomIngredient tools = CustomIngredient.of(ModLootTables.MANATEE_CLEANING_ITEMS);
-        CustomIngredient loot = CustomIngredient.merge(CustomIngredient.of(ModLootTables.MANATEE_COMMON_DROPS),
-            CustomIngredient.of(ModLootTables.MANATEE_UNCOMMON_DROPS),
-            CustomIngredient.of(ModLootTables.MANATEE_RARE_DROPS));
+        ResourceLocation sound = animal.resource("entity." + animal.modId() + ".sneeze");
 
-        writer.write(animal, "cleaning", List.of(AnimalInteractionBuilder.create("cleaning").
-            ingredient(tools).
-            lootEntry(LootEntry.of(ModLootTables.MANATEE_CLEANING, 320, true)).
-            consume(new ConsumerEntry.Damage(1)).
-            cooldown(new CooldownEntry.Linear(6000, -20, 200)).
-            sound(SoundEvents.BRUSH_GENERIC.getLocation()).
-            redstoneBit(2).
+        if (isLoaded(animal) && !BuiltInRegistries.SOUND_EVENT.containsKey(sound))
+        {
+            this.problems.add("sound " + sound + " of " + animal.id());
+        }
+
+        writer.write(animal, "sneeze", List.of(AnimalInteractionBuilder.create("sneeze").
+            lootEntry(LootEntry.of(ModLootTables.HOG_SLIME_BALL, 80, true)).
+            cooldown(new CooldownEntry.Static(24000)).
+            sound(sound).
             ordering(ORDER_PRODUCE).
-            textLines(TextEntry.ready("display.animal_pen.full_ready", loot)).
-            textLines(TextEntry.cooldown("display.animal_pen.cooldown", tools, loot)).
+            textLines(TextEntry.cooldown("display.animal_pen.cooldown", CustomIngredient.of(Items.SLIME_BALL))).
             build()));
     }
 
 
     /**
-     * Using a bowl on animals that dig or search for items drops what they found, like sniffers.
+     * Using a bowl on animals that dig or search for items drops one item of the same item tag the animal's
+     * mod drops from, with the digging sound the mod plays.
      */
     private void foraging(InteractionWriter writer, ModLootTables.Foraging foraging)
     {
@@ -443,7 +444,7 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
             lootEntry(LootEntry.of(foraging.lootTable(), 320, true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
             consume(new ConsumerEntry.Interact()).
-            sound(SoundEvents.SNIFFER_DIGGING.getLocation()).
+            sound(SoundEvents.ROOTED_DIRT_PLACE.getLocation()).
             redstoneBit(3).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready", loot)).

@@ -23,9 +23,12 @@ Every animal can be fed (to breed), attacked and plays its ambient sound. Extra 
 |---|---|---|
 | Bison, Bongo | Bucket | Milk bucket |
 | Vicuna | Shears | Brown wool, 50% each orange, yellow and white wool |
-| Manatee | Brush or sponge (its `cleaning_items` tag) | One item from its common (70), uncommon (25) or rare (5) drop tags |
-| Common Raccoon, Culpeo Fox, Prairie Dog, Springhare, Yellow Mongoose | Bowl | One item of its `random_item` tag |
-| Red River Hog | Bowl | One item of its `digger` tag |
+| Common Raccoon, Prairie Dog, Springhare, Yellow Mongoose | Bowl | One item of its `random_item` tag, the tag the mob digs items from |
+| Red River Hog | Bowl | One item of its `digger` tag, the tag the mob drops from after eating |
+| Red River Hog | None, drops by itself | 0 or 1 slime ball every 20 minutes (the mob sneezes one out every 10 to 20 minutes) |
+
+Bowl drops read the item tags of the installed Animal Garden mod, so they give only items the mob
+itself can drop.
 
 Attacking drops what the mob's loot table drops. Only Alligator Gar and White Rhinoceros ship loot tables;
 the others drop their items from code, so in a pen they give experience only.
