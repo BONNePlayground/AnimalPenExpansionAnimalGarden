@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_prairiedog:prairiedog",
+  "required_mods": [
+    "animalgarden_prairiedog"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_prairiedog:entity.animalgarden_prairiedog.idle",
+      "ordering": 90
+    }
+  ]
+}

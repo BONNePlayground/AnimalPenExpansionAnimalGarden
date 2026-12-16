@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_narwhal:narwhal",
+  "required_mods": [
+    "animalgarden_narwhal"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_narwhal:entity.animalgarden_narwhal.idle",
+      "ordering": 90
+    }
+  ]
+}

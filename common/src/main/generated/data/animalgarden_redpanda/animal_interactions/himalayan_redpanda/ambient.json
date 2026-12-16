@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_redpanda:himalayan_redpanda",
+  "required_mods": [
+    "animalgarden_redpanda"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_redpanda:entity.animalgarden_redpanda.idle",
+      "ordering": 90
+    }
+  ]
+}

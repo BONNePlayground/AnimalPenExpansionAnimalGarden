@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_manatee:manatee",
+  "required_mods": [
+    "animalgarden_manatee"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_manatee:entity.animalgarden_manatee.idle",
+      "ordering": 90
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "animal_pen_expansion_animal_garden_debug",
+  "version": "1.0.0",
+  "name": "Animal Pen Expansion - Animal Garden Debug",
+  "description": "Debug command for development runs. Never published.",
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "lv.id.bonne.animalpen.expansion.animalgarden.debug.fabric.DebugPenCommandFabric"
+    ]
+  },
+  "depends": {
+    "animal_pen": "*",
+    "animal_pen_expansion_animal_garden": "*"
+  }
+}

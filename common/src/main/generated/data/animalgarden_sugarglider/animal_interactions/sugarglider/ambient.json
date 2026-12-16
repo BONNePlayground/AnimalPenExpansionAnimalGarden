@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_sugarglider:sugarglider",
+  "required_mods": [
+    "animalgarden_sugarglider"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_sugarglider:entity.animalgarden_sugarglider.idle",
+      "ordering": 90
+    }
+  ]
+}

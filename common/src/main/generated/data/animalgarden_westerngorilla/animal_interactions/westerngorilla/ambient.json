@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_westerngorilla:westerngorilla",
+  "required_mods": [
+    "animalgarden_westerngorilla"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_westerngorilla:entity.animalgarden_westerngorilla.idle",
+      "ordering": 90
+    }
+  ]
+}

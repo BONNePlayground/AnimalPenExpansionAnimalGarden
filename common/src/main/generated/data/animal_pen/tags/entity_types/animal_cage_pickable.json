@@ -1,0 +1,125 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "animalgarden_bison:bison",
+      "required": false
+    },
+    {
+      "id": "animalgarden_bongo:bongo",
+      "required": false
+    },
+    {
+      "id": "animalgarden_capybara:capybara",
+      "required": false
+    },
+    {
+      "id": "animalgarden_commonraccoon:commonraccoon",
+      "required": false
+    },
+    {
+      "id": "animalgarden_culpeofox:culpeofox",
+      "required": false
+    },
+    {
+      "id": "animalgarden_fennecfox:fennecfox",
+      "required": false
+    },
+    {
+      "id": "animalgarden_hippopotamus:hippopotamus",
+      "required": false
+    },
+    {
+      "id": "animalgarden_lion:lion",
+      "required": false
+    },
+    {
+      "id": "animalgarden_meerkat:meerkat",
+      "required": false
+    },
+    {
+      "id": "animalgarden_mouse:mouse",
+      "required": false
+    },
+    {
+      "id": "animalgarden_olivebaboon:olivebaboon",
+      "required": false
+    },
+    {
+      "id": "animalgarden_pinkfairyarmadillo:pinkfairyarmadillo",
+      "required": false
+    },
+    {
+      "id": "animalgarden_platypus:platypus",
+      "required": false
+    },
+    {
+      "id": "animalgarden_porcupine:porcupine",
+      "required": false
+    },
+    {
+      "id": "animalgarden_prairiedog:prairiedog",
+      "required": false
+    },
+    {
+      "id": "animalgarden_redpanda:redpanda",
+      "required": false
+    },
+    {
+      "id": "animalgarden_redpanda:himalayan_redpanda",
+      "required": false
+    },
+    {
+      "id": "animalgarden_redriverhog:redriverhog",
+      "required": false
+    },
+    {
+      "id": "animalgarden_snowleopard:snowleopard",
+      "required": false
+    },
+    {
+      "id": "animalgarden_spectacledbear:spectacledbear",
+      "required": false
+    },
+    {
+      "id": "animalgarden_spottedhyena:spottedhyena",
+      "required": false
+    },
+    {
+      "id": "animalgarden_springhare:springhare",
+      "required": false
+    },
+    {
+      "id": "animalgarden_sugarglider:sugarglider",
+      "required": false
+    },
+    {
+      "id": "animalgarden_vicuna:vicuna",
+      "required": false
+    },
+    {
+      "id": "animalgarden_westerngorilla:westerngorilla",
+      "required": false
+    },
+    {
+      "id": "animalgarden_whiterhinoceros:whiterhinoceros",
+      "required": false
+    },
+    {
+      "id": "animalgarden_yellowmongoose:yellowmongoose",
+      "required": false
+    },
+    {
+      "id": "animalgarden_crocodile:crocodile",
+      "required": false
+    },
+    {
+      "id": "animalgarden_harpseal:harpseal",
+      "required": false
+    },
+    {
+      "id": "animalgarden_seaotter:seaotter",
+      "required": false
+    }
+  ]
+}

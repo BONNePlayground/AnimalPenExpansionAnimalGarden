@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_harpseal:harpseal",
+  "required_mods": [
+    "animalgarden_harpseal"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_harpseal:entity.animalgarden_harpseal.idle",
+      "ordering": 90
+    }
+  ]
+}

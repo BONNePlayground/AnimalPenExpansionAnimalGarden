@@ -1,0 +1,46 @@
+{
+  "entity": "animalgarden_bison:bison",
+  "required_mods": [
+    "animalgarden_bison"
+  ],
+  "interactions": [
+    {
+      "id": "milk",
+      "items": [
+        "minecraft:bucket"
+      ],
+      "consumer": {
+        "type": "replace"
+      },
+      "loot": {
+        "id": "animal_pen:animal_interactions/bucket/milk_bucket",
+        "drop_limit": 2147483647,
+        "per_entity": false
+      },
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "minecraft:milk_bucket"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.milk_cooldown",
+          "result_item": [
+            "minecraft:milk_bucket"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "sound": "minecraft:entity.cow.milk",
+      "redstone_signal": 2,
+      "ordering": 20
+    }
+  ]
+}

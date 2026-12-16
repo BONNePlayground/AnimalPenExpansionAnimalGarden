@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_lion:lion",
+  "required_mods": [
+    "animalgarden_lion"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_lion:entity.animalgarden_lion.idle",
+      "ordering": 90
+    }
+  ]
+}

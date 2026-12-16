@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_snowleopard:snowleopard",
+  "required_mods": [
+    "animalgarden_snowleopard"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_snowleopard:entity.animalgarden_snowleopard.idle",
+      "ordering": 90
+    }
+  ]
+}

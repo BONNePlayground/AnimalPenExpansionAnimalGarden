@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_springhare:springhare",
+  "required_mods": [
+    "animalgarden_springhare"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_springhare:entity.animalgarden_springhare.idle",
+      "ordering": 90
+    }
+  ]
+}

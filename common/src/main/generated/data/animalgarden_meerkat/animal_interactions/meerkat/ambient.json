@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_meerkat:meerkat",
+  "required_mods": [
+    "animalgarden_meerkat"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_meerkat:entity.animalgarden_meerkat.idle",
+      "ordering": 90
+    }
+  ]
+}

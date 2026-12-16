@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_hippopotamus:hippopotamus",
+  "required_mods": [
+    "animalgarden_hippopotamus"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_hippopotamus:entity.animalgarden_hippopotamus.idle",
+      "ordering": 90
+    }
+  ]
+}

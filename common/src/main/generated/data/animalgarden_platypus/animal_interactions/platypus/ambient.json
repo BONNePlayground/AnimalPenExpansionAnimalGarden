@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_platypus:platypus",
+  "required_mods": [
+    "animalgarden_platypus"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_platypus:entity.animalgarden_platypus.idle",
+      "ordering": 90
+    }
+  ]
+}

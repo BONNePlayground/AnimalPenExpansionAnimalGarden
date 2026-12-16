@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_spectacledbear:spectacledbear",
+  "required_mods": [
+    "animalgarden_spectacledbear"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_spectacledbear:entity.animalgarden_spectacledbear.idle",
+      "ordering": 90
+    }
+  ]
+}

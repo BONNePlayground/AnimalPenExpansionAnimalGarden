@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "expand": true,
+          "name": "animalgarden_manatee:common_item_drops",
+          "weight": 70
+        },
+        {
+          "type": "minecraft:tag",
+          "expand": true,
+          "name": "animalgarden_manatee:uncommon_item_drops",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:tag",
+          "expand": true,
+          "name": "animalgarden_manatee:rare_item_drops",
+          "weight": 5
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "animal_pen_expansion_animal_garden:animal_interactions/clean/manatee"
+}

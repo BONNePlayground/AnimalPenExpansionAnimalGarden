@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_yellowmongoose:yellowmongoose",
+  "required_mods": [
+    "animalgarden_yellowmongoose"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_yellowmongoose:entity.animalgarden_yellowmongoose.idle",
+      "ordering": 90
+    }
+  ]
+}

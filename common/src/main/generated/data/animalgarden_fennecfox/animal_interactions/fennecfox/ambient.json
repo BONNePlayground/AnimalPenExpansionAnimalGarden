@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_fennecfox:fennecfox",
+  "required_mods": [
+    "animalgarden_fennecfox"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_fennecfox:entity.animalgarden_fennecfox.idle",
+      "ordering": 90
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_spottedhyena:spottedhyena",
+  "required_mods": [
+    "animalgarden_spottedhyena"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_spottedhyena:entity.animalgarden_spottedhyena.idle",
+      "ordering": 90
+    }
+  ]
+}

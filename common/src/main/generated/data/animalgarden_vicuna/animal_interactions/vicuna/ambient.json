@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_vicuna:vicuna",
+  "required_mods": [
+    "animalgarden_vicuna"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_vicuna:entity.animalgarden_vicuna.idle",
+      "ordering": 90
+    }
+  ]
+}

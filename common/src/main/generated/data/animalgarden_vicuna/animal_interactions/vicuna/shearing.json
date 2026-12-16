@@ -1,0 +1,59 @@
+{
+  "entity": "animalgarden_vicuna:vicuna",
+  "required_mods": [
+    "animalgarden_vicuna"
+  ],
+  "interactions": [
+    {
+      "id": "shearing",
+      "items": [
+        "minecraft:shears",
+        "#forge:shears",
+        "#c:shears"
+      ],
+      "consumer": {
+        "type": "damage",
+        "damage": 1
+      },
+      "loot": {
+        "id": "animal_pen_expansion_animal_garden:animal_interactions/shear/vicuna_wool",
+        "drop_limit": 320,
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "static",
+        "base": 1200
+      },
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "minecraft:brown_wool",
+            "minecraft:orange_wool",
+            "minecraft:yellow_wool",
+            "minecraft:white_wool"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.wool_cooldown",
+          "result_item": [
+            "minecraft:brown_wool",
+            "minecraft:orange_wool",
+            "minecraft:yellow_wool",
+            "minecraft:white_wool"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "sound": "minecraft:entity.sheep.shear",
+      "redstone_signal": 2,
+      "ordering": 20
+    }
+  ]
+}

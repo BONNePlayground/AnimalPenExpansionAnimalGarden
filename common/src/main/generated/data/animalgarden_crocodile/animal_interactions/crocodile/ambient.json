@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_crocodile:crocodile",
+  "required_mods": [
+    "animalgarden_crocodile"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_crocodile:entity.animalgarden_crocodile.idle",
+      "ordering": 90
+    }
+  ]
+}

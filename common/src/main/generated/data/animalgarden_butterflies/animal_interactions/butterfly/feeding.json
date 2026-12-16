@@ -1,0 +1,114 @@
+{
+  "entity": "animalgarden_butterflies:butterfly",
+  "required_mods": [
+    "animalgarden_butterflies"
+  ],
+  "interactions": [
+    {
+      "id": "feeding",
+      "items": [
+        "#animalgarden_butterflies:tame_food_items"
+      ],
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": 2
+        },
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": -1
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "#animalgarden_butterflies:tame_food_items"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.food_cooldown",
+          "result_item": [
+            "#animalgarden_butterflies:tame_food_items"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "redstone_signal": 1,
+      "ordering": 10
+    },
+    {
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": 2
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "#animalgarden_butterflies:tame_food_items"
+          ],
+          "result_item": [
+            "#animalgarden_butterflies:tame_food_items"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ]
+        }
+      ],
+      "ordering": 10
+    },
+    {
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": -1
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "#animalgarden_butterflies:tame_food_items"
+          ],
+          "result_item": [
+            "#animalgarden_butterflies:tame_food_items"
+          ],
+          "visibility": "on_match"
+        }
+      ],
+      "ordering": 10
+    }
+  ]
+}

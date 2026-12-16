@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_porcupine:porcupine",
+  "required_mods": [
+    "animalgarden_porcupine"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_porcupine:entity.animalgarden_porcupine.idle",
+      "ordering": 90
+    }
+  ]
+}

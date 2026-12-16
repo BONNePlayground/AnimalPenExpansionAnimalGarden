@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_bongo:bongo",
+  "required_mods": [
+    "animalgarden_bongo"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_bongo:entity.animalgarden_bongo.idle",
+      "ordering": 90
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "entity": "animalgarden_yellowmongoose:yellowmongoose",
+  "required_mods": [
+    "animalgarden_yellowmongoose"
+  ],
+  "interactions": [
+    {
+      "id": "foraging",
+      "items": [
+        "minecraft:bowl"
+      ],
+      "loot": {
+        "id": "animal_pen_expansion_animal_garden:animal_interactions/forage/yellowmongoose",
+        "drop_limit": 320,
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 6000,
+        "delta": -20,
+        "limit": 200
+      },
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "#animalgarden_yellowmongoose:random_item"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.cooldown",
+          "main_item": [
+            "minecraft:bowl"
+          ],
+          "result_item": [
+            "#animalgarden_yellowmongoose:random_item"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "sound": "minecraft:entity.sniffer.digging",
+      "redstone_signal": 3,
+      "ordering": 20
+    }
+  ]
+}

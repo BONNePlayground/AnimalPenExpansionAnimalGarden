@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_culpeofox:culpeofox",
+  "required_mods": [
+    "animalgarden_culpeofox"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_culpeofox:entity.animalgarden_culpeofox.idle",
+      "ordering": 90
+    }
+  ]
+}

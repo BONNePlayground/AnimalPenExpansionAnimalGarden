@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_seaotter:seaotter",
+  "required_mods": [
+    "animalgarden_seaotter"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_seaotter:entity.animalgarden_seaotter.idle",
+      "ordering": 90
+    }
+  ]
+}

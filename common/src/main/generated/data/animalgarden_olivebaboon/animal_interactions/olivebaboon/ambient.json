@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_olivebaboon:olivebaboon",
+  "required_mods": [
+    "animalgarden_olivebaboon"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_olivebaboon:entity.animalgarden_olivebaboon.male_idle",
+      "ordering": 90
+    }
+  ]
+}

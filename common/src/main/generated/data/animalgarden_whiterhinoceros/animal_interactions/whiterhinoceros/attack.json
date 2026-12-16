@@ -1,0 +1,39 @@
+{
+  "entity": "animalgarden_whiterhinoceros:whiterhinoceros",
+  "required_mods": [
+    "animalgarden_whiterhinoceros"
+  ],
+  "interactions": [
+    {
+      "id": "attack",
+      "conditions": [
+        {
+          "type": "protection"
+        }
+      ],
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.protected",
+          "long_text": "display.animal_pen.full_protected",
+          "main_item": [
+            "#animal_pen:can_attack_pen"
+          ],
+          "visibility": "not_match"
+        },
+        {
+          "short_text": "display.animal_pen.attack",
+          "long_text": "display.animal_pen.full_attack",
+          "main_item": [
+            "#animal_pen:can_attack_pen"
+          ],
+          "result_item": [
+            "minecraft:leather",
+            "minecraft:bone"
+          ],
+          "visibility": "ready"
+        }
+      ],
+      "ordering": 80
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_mouse:mouse",
+  "required_mods": [
+    "animalgarden_mouse"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_mouse:entity.animalgarden_mouse.idle",
+      "ordering": 90
+    }
+  ]
+}

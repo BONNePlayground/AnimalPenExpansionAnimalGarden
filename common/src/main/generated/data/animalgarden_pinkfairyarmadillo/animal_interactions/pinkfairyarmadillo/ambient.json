@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_pinkfairyarmadillo:pinkfairyarmadillo",
+  "required_mods": [
+    "animalgarden_pinkfairyarmadillo"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_pinkfairyarmadillo:entity.animalgarden_pinkfairyarmadillo.idle",
+      "ordering": 90
+    }
+  ]
+}

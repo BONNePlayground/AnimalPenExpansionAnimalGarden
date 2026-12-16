@@ -1,0 +1,85 @@
+//
+// Created by BONNe
+// Copyright - 2026
+//
+
+
+package lv.id.bonne.animalpen.expansion.animalgarden.provider.fabric;
+
+
+import java.util.List;
+import java.util.Set;
+import java.util.function.BiConsumer;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.TagEntry;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+
+
+/**
+ * Loot tables of the Animal Pen interactions. Item tags of Animal Garden mods are referenced by id: a tag of a
+ * mod that is not installed is empty, and such interaction is not loaded anyway.
+ */
+public class ModLootTableProvider extends LootTableProvider
+{
+    public ModLootTableProvider(FabricDataOutput output)
+    {
+        super(output,
+            Set.of(),
+            List.of(new LootTableProvider.SubProviderEntry(InteractionLootTables::new, LootContextParamSets.GIFT)));
+    }
+
+
+    private static class InteractionLootTables implements LootTableSubProvider
+    {
+        @Override
+        public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
+        {
+            // Vicuna shearing drops brown wool, and orange, yellow and white wool each with 50% chance.
+            consumer.accept(ModLootTables.VICUNA_WOOL, LootTable.lootTable().
+                withPool(LootPool.lootPool().
+                    setRolls(ConstantValue.exactly(1)).
+                    add(LootItem.lootTableItem(Items.BROWN_WOOL))).
+                withPool(chance(Items.ORANGE_WOOL)).
+                withPool(chance(Items.YELLOW_WOOL)).
+                withPool(chance(Items.WHITE_WOOL)));
+
+            // Manatee cleaning drops one item from its item drop tags, common ones most often.
+            consumer.accept(ModLootTables.MANATEE_CLEANING, LootTable.lootTable().
+                withPool(LootPool.lootPool().
+                    setRolls(ConstantValue.exactly(1)).
+                    add(TagEntry.expandTag(ModLootTables.MANATEE_COMMON_DROPS).setWeight(70)).
+                    add(TagEntry.expandTag(ModLootTables.MANATEE_UNCOMMON_DROPS).setWeight(25)).
+                    add(TagEntry.expandTag(ModLootTables.MANATEE_RARE_DROPS).setWeight(5))));
+
+            // Foraging animals drop one item from the tag they search items from.
+            ModLootTables.FORAGING.forEach(foraging ->
+                consumer.accept(foraging.lootTable(), LootTable.lootTable().
+                    withPool(LootPool.lootPool().
+                        setRolls(ConstantValue.exactly(1)).
+                        add(TagEntry.expandTag(foraging.items())))));
+        }
+
+
+        /**
+         * Pool that drops the item with 50% chance.
+         */
+        private static LootPool.Builder chance(Item item)
+        {
+            return LootPool.lootPool().
+                setRolls(ConstantValue.exactly(1)).
+                add(LootItem.lootTableItem(item)).
+                when(LootItemRandomChanceCondition.randomChance(0.5f));
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "entity": "animalgarden_northerncardinal:northerncardinal",
+  "required_mods": [
+    "animalgarden_northerncardinal"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "animalgarden_northerncardinal:entity.animalgarden_northerncardinal.idle1",
+      "ordering": 90
+    }
+  ]
+}
