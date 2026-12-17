@@ -11,7 +11,7 @@ authors = "BONNe1704"
 description = '''
 Animal Pens Expansion for the Animal Garden mods.
 '''
-#logoFile = ""
+logoFile = "icon.png"
 
 [[dependencies.animal_pen_expansion_animal_garden]]
 modId = "forge"
