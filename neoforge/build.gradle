@@ -80,3 +80,5 @@ sourceSets.configureEach {
         }
     }
 }
+
+apply from: rootProject.file('publish.gradle')
