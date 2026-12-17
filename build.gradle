@@ -3,6 +3,11 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.18.1' apply false
     // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
     id 'net.neoforged.moddev' version '2.0.150' apply false
+    // Publishing: `gradlew :fabric:modrinth :fabric:curseforge :fabric:githubRelease` and
+    // `gradlew :neoforge:modrinth :neoforge:curseforge` (see the loader build files).
+    id 'com.modrinth.minotaur' version '2.+' apply false
+    id 'net.darkhax.curseforgegradle' version '1.1.26' apply false
+    id 'com.github.breadmoirai.github-release' version '2.5.2' apply false
 }
 
 // Animal Garden mod list (ext.animalGardenMods, ext.animalGardenDependencies).
