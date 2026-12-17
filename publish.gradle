@@ -1,0 +1,96 @@
+/**
+ * Publishing, applied by each loader project (`apply from: rootProject.file('publish.gradle')`).
+ * The same file is on every version branch: per-branch values come from gradle.properties
+ * (publish_game_versions, java_version, the project ids).
+ * <p>
+ * `gradlew :<loader>:modrinth` and `:<loader>:curseforge` upload the loader jar (MODRINTH_TOKEN, CURSEFORGE_TOKEN).
+ * `gradlew :fabric:githubRelease` makes the GitHub release of this Minecraft version with the datapack (GITHUB_TOKEN).
+ * Every Animal Garden mod with a build for the loader is listed as optional: the addon works with any of them.
+ */
+
+apply plugin: 'com.modrinth.minotaur'
+apply plugin: 'net.darkhax.curseforgegradle'
+
+// A script plugin cannot import plugin classes: load the task class from the root build script.
+def TaskPublishCurseForge = rootProject.buildscript.classLoader.loadClass('net.darkhax.curseforgegradle.TaskPublishCurseForge')
+
+def loader = project.name
+def loaderName = [fabric: "Fabric", forge: "Forge", neoforge: "NeoForge"][loader]
+def publishGameVersions = publish_game_versions.split(",").collect { it.trim() }
+// Architectury builds publish the remapped jar, the 26.x builds the plain jar.
+def releaseJar = tasks.names.contains('remapJar') ? tasks.named('remapJar') : tasks.named('jar')
+def optionalMods = rootProject.animalGardenMods.findAll { it[loader] != null }.collect { it.slug }
+def changelogText = rootProject.file("CHANGELOG_LATEST.md").text
+
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN")
+    projectId = modrinth_project_id
+    versionNumber = "${mod_version}-${minecraft_version}+${loaderName}"
+    versionName = "${mod_version}-${minecraft_version}-${loaderName}"
+    versionType = "release"
+    uploadFile = releaseJar
+    gameVersions = publishGameVersions
+    loaders = [loader]
+    dependencies {
+        required.project "animalpens"
+        if (loader == "fabric") {
+            required.project "fabric-api"
+        }
+        optionalMods.each { optional.project it }
+    }
+    changelog = changelogText
+
+    syncBodyFrom = rootProject.file("README.md").text
+}
+
+tasks.named('modrinth') {
+    dependsOn(tasks.named('modrinthSyncBody'))
+    dependsOn(releaseJar)
+}
+
+tasks.register('curseforge', TaskPublishCurseForge) {
+    dependsOn(releaseJar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    def mainFile = upload(curseforge_project_id, releaseJar.get())
+
+    mainFile.displayName = "${archives_name}-${loader}-${minecraft_version}-${mod_version}"
+    mainFile.changelog = changelogText
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    publishGameVersions.each { mainFile.addGameVersion(it) }
+    mainFile.addModLoader(loaderName)
+    mainFile.addJavaVersion("Java ${java_version}")
+    mainFile.addEnvironment("Server", "Client")
+
+    mainFile.addRequirement("animal-pens")
+    if (loader == "fabric") {
+        mainFile.addRequirement("fabric-api")
+    }
+    optionalMods.each { mainFile.addOptional(it) }
+}
+
+// One GitHub release per Minecraft version (all loaders share the branch), with the datapack built by Fabric.
+if (loader == "fabric") {
+    apply plugin: 'com.github.breadmoirai.github-release'
+
+    githubRelease {
+        token = System.getenv("GITHUB_TOKEN") ?: ""
+        owner = github_owner
+        repo = github_repo
+        tagName = "${mod_version}-${minecraft_version}"
+        targetCommitish = rootProject.property("publish_branch")
+        releaseName = "${mod_version} (${minecraft_version})"
+        body = changelogText
+        draft = false
+        prerelease = false
+        allowUploadToExisting = false
+        overwrite = false
+        releaseAssets(tasks.named('generateDatapack').map { it.archiveFile })
+    }
+
+    tasks.named('githubRelease') {
+        dependsOn(tasks.named('generateDatapack'))
+    }
+}
