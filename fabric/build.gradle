@@ -124,6 +124,11 @@ tasks.register("generateDatapack", Zip) {
         include "data/**"
     }
 
+    // The mod icon is the datapack icon.
+    from("../common/src/main/resources/icon.png") {
+        rename { "pack.png" }
+    }
+
     doFirst {
         def metaDir = layout.buildDirectory.dir("tmp/datapack-meta").get().asFile
         metaDir.mkdirs()
