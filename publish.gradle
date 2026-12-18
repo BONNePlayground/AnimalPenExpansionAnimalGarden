@@ -28,6 +28,8 @@ modrinth {
     versionNumber = "${mod_version}-${minecraft_version}+${loaderName}"
     versionName = "${mod_version}-${minecraft_version}-${loaderName}"
     versionType = "release"
+    // Interactions are server data; the client only adds the display animations.
+    environment = "server_only_client_optional"
     uploadFile = releaseJar
     gameVersions = publishGameVersions
     loaders = [loader]
